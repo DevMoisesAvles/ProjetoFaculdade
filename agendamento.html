@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agendamento - Integra Vida</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Integra Vida</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="quem-somos.html">Quem somos</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h1 class="centralizar">Agende sua consulta</h1>
+      <form id="formAgendamento">
+        <label>Nome completo</label>
+        <input type="text" required />
+
+        <label>Telefone</label>
+        <input type="tel" required />
+
+        <label>E-mail</label>
+        <input type="email" required />
+
+        <label>Serviço</label>
+        <select required>
+          <option value="">Selecione</option>
+          <option>Clínica geral</option>
+          <option>Cardiologia</option>
+          <option>Psicologia</option>
+          <option>Fisioterapia</option>
+          <option>Exames</option>
+        </select>
+
+        <label>Data</label>
+        <input type="date" required />
+
+        <label>Mensagem</label>
+        <textarea placeholder="Observações ou dúvidas"></textarea>
+
+        <input type="submit" value="Enviar agendamento" />
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p> 2026 Integra Vida - Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="popup">
+        <p>Agendamento realizado com sucesso! Entraremos em contato em breve.</p>
+        <button onclick="document.getElementById('popup').style.display='none'">Fechar</button>
+      </div>
+      
+      <script>
+        const form = document.getElementById("formAgendamento");
+        const popup = document.getElementById("popup");
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          popup.style.display = "block";
+          form.reset();
+        });
+      </script>
+</body>
+</html>

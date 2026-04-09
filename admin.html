@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin - Integra Vida</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Integra Vida - Admin</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+          <li><a href="login.html">Sair</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h1>Painel Administrativo</h1>
+      <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+        <button onclick="mostrarAba('funcionario')" class="btn">Cadastro de funcionários</button>
+        <button onclick="mostrarAba('marcar')" class="btn">Marcar consulta</button>
+        <button onclick="mostrarAba('agenda')" class="btn">Agenda</button>
+        <button onclick="mostrarAba('xml')" class="btn">Armazenamento XML</button>
+      </div>
+    </section>
+
+    
+    <section id="funcionario" class="panel">
+      <h2>Cadastro de Funcionários</h2>
+      <form id="formFuncionario">
+        <label>Nome</label>
+        <input type="text" id="nomeFunc" required />
+
+        <label>Função</label>
+        <input type="text" id="funcaoFunc" required />
+
+        <label>CPF</label>
+        <input type="text" id="cpfFunc" required />
+
+        <input type="submit" value="Cadastrar funcionário" />
+      </form>
+      <div id="listaFunc"></div>
+    </section>
+
+    
+    <section id="marcar" class="panel" style="display: none;">
+      <h2>Marcar consulta</h2>
+      <form id="formConsulta">
+        <label>Paciente</label>
+        <input type="text" id="nomePaciente" required />
+
+        <label>Médico/Profissional</label>
+        <input type="text" id="nomeMedico" required />
+
+        <label>Data</label>
+        <input type="date" id="dataConsulta" required />
+
+        <label>Horário</label>
+        <input type="time" id="horaConsulta" required />
+
+        <input type="submit" value="Marcar consulta" />
+      </form>
+    </section>
+
+    
+    <section id="agenda" class="panel" style="display: none;">
+      <h2>Agenda de consultas</h2>
+      <table border="1" width="100%">
+        <thead>
+          <tr>
+            <th>Paciente</th>
+            <th>Médico</th>
+            <th>Data</th>
+            <th>Horário</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyAgenda">
+          
+        </tbody>
+      </table>
+    </section>
+
+    
+    <section id="xml" class="panel" style="display: none;">
+      <h2>Armazenamento local XML</h2>
+      <pre id="xmlDisplay"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Integra Vida - Painel Administrativo.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contato - Integra Vida</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Integra Vida</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="quem-somos.html">Quem somos</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h1>Entre em contato</h1>
+      <p>Endereço: Rua Exemplo, 123 - Bairro Saúde, Brasília/DF</p>
+      <p>Telefone: (61) 1234-5678</p>
+      <p>E-mail: contato@integravida.com.br</p>
+    </section>
+
+    <section>
+      <h2 class="centralizar">Formulário de contato</h2>
+      <form id="form-contato">
+        <label>Nome</label>
+        <input type="text" required />
+
+        <label>Email</label>
+        <input type="email" required />
+
+        <label>Mensagem</label>
+        <textarea required></textarea>
+
+        <input type="submit" value="Enviar" />
+      </form>
+      <div id="popup" >
+        <p>Obrigado pelo contato! Logo alguém da nossa equipe entrará em contato.</p>
+        <button onclick="document.getElementById('popup').style.display='none'">Fechar</button>
+      </div>
+      
+      <script>
+        const form = document.getElementById("form-contato");
+        const popup = document.getElementById("popup");
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          popup.style.display = "block"; // mostra o pop-up
+          form.reset();
+        });
+      </script>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p> 2026 Integra Vida - Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
